@@ -6,7 +6,7 @@
 
 ### Official Website: [amap.hatoghx.com](https://amap.hatoghx.com)
 
-[English](README.md)｜[日本語](README_ja.md)
+[日本語](README_ja.md)  |  [English](README.md)  |  [中文](README_zh.md)  |  [한국어](README_ko.md)
 
 ## Overview
 ue5-mmd-toolkit is a plugin for working with MMD-format PMX/VMD assets in Unreal Engine 5.

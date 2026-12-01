@@ -6,7 +6,7 @@
 
 ### 公式サイト: [amap.hatoghx.com](https://amap.hatoghx.com)
 
-[English](README.md)｜[日本語](README_ja.md)
+[日本語](README_ja.md)  |  [English](README.md)  |  [中文](README_zh.md)  |  [한국어](README_ko.md)
 
 ## 概要
 ue5-mmd-toolkit は、Unreal Engine 5でMMDフォーマットのPMX/VMDを扱うためのプラグインです。
