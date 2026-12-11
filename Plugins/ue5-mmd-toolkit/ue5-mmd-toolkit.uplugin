@@ -1,12 +1,13 @@
 {
 	"FileVersion": 3,
 	"Version": 1,
-	"VersionName": "2.1.0",
+	"VersionName": "2.1.1",
 	"FriendlyName": "ue5-mmd-toolkit",
 	"Description": "animation and model asset pipeline",
 	"Category": "Animation",
 	"CanContainContent": true,
 	"Installed": false,
+	"EngineVersion": "5.9.0",
 	"Modules": [
 		{
 			"Name": "UMT_Runtime",

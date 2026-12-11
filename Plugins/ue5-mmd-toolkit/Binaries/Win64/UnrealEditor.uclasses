@@ -1,0 +1,115 @@
+{
+  "BuildId": "61469031",
+  "Modules": {
+    "UMT_BulletEditor": {
+      "Classes": [
+        "PPE_DebugNode",
+        "PPE_JointEditorObject",
+        "PPE_Node",
+        "PPE_RigidBodyEditorObject",
+        "PPE_SoftBodyNode"
+      ],
+      "Structs": [],
+      "Enums": [],
+      "Delegates": [],
+      "ScriptNames": {}
+    },
+    "UMT_BulletRuntime": {
+      "Classes": [
+        "PPR_LoaderLibrary",
+        "PPR_SoftBodyDataInterface",
+        "PPR_SoftBodyDataProvider"
+      ],
+      "Structs": [
+        "MmdJointData",
+        "MmdRigidBodyData",
+        "PPR_AnimNode",
+        "PPR_AnimNode_RigidbodyDebug",
+        "PPR_SoftBodyAnchor",
+        "PPR_SoftBodyAnimNode",
+        "PPR_SoftBodyDef"
+      ],
+      "Enums": [
+        "EMmdJointKind",
+        "EMmdRigidBodyMode",
+        "EMmdRigidBodyShape"
+      ],
+      "Delegates": [],
+      "ScriptNames": {}
+    },
+    "UMT_Deform": {
+      "Classes": [],
+      "Structs": [],
+      "Enums": [],
+      "Delegates": [],
+      "ScriptNames": {}
+    },
+    "UMT_Editor": {
+      "Classes": [
+        "AnimGraphNode_PmxBoneSolver",
+        "PmxBoneSolverLibrary",
+        "UMTAnimGraphNode_PmxMorph"
+      ],
+      "Structs": [],
+      "Enums": [],
+      "Delegates": [],
+      "ScriptNames": {}
+    },
+    "UMT_Importer": {
+      "Classes": [
+        "UMTFactory",
+        "UMTImporterSettings",
+        "UMTPmxConstraintLibrary",
+        "UMTSdefImportData",
+        "VmdFactory"
+      ],
+      "Structs": [],
+      "Enums": [
+        "EUMTImportMaterialType",
+        "EUMTPhysicsBackend",
+        "EVmdImportFrameRate"
+      ],
+      "Delegates": [],
+      "ScriptNames": {}
+    },
+    "UMT_Runtime": {
+      "Classes": [
+        "UMTPmxInfoData",
+        "UMTPmxMorphData"
+      ],
+      "Structs": [
+        "AnimNode_PmxBoneSolver",
+        "AnimNode_PmxMorph",
+        "PmxAxisLimitEntry",
+        "PmxGrantEntry",
+        "PmxIKChain",
+        "PmxIKLink",
+        "UMTPmxBoneMorphElem",
+        "UMTPmxGroupMorphElem",
+        "UMTPmxMaterialMorphElem",
+        "UMTPmxMorphEntry",
+        "UMTPmxUVMorphElem",
+        "UMTTwistCompositeOp",
+        "UMTTwistCompositeOpSettings"
+      ],
+      "Enums": [
+        "EUMTPmxMorphType"
+      ],
+      "Delegates": [],
+      "ScriptNames": {}
+    },
+    "UMT_VmdCamera": {
+      "Classes": [
+        "MmdUserImportVmdSettings"
+      ],
+      "Structs": [
+        "FilmbackImportSettings"
+      ],
+      "Enums": [
+        "ECameraCutImportType"
+      ],
+      "Delegates": [],
+      "ScriptNames": {}
+    }
+  }
+}

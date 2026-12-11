@@ -9,11 +9,4 @@ The projects below are not included in this plugin. Their sources and binaries a
    Copyright (c) 2026 Yohawing
    Project: https://github.com/yohawing/mmd-anim
    License: MIT (https://github.com/yohawing/mmd-anim/blob/main/LICENSE)
-   Use: its implementation of PMX and VMD was used as a reference.
-
-
-2. VRM4U
-   Copyright (c) 2018 Haruyoshi Yamamoto
-   Project: https://github.com/ruyo/VRM4U
-   License: MIT (https://github.com/ruyo/VRM4U/blob/master/LICENSE)
-   Use: its implementation of PMX and VMD was used as a reference.
+   Use: the IK solver behavior of the PMX Bone Solver was aligned with the results of this project.

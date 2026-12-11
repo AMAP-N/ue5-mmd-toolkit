@@ -1,15 +1,7 @@
 {
-	"BuildId": "55116800",
+	"BuildId": "61469031",
 	"Modules": 
 	{
-		"AMAP5_BulletEditor": "UnrealEditor-AMAP5_BulletEditor.dll",
-		"AMAP5_BulletRuntime": "UnrealEditor-AMAP5_BulletRuntime.dll",
-		"AMAP5_Deform": "UnrealEditor-AMAP5_Deform.dll",
-		"AMAP5_Editor": "UnrealEditor-AMAP5_Editor.dll",
-		"AMAP5_Importer": "UnrealEditor-AMAP5_Importer.dll",
-		"AMAP5_MetaHumanMocap": "UnrealEditor-AMAP5_MetaHumanMocap.dll",
-		"AMAP5_Runtime": "UnrealEditor-AMAP5_Runtime.dll",
-		"AMAP5_VmdCamera": "UnrealEditor-AMAP5_VmdCamera.dll",
 		"UMT_BulletEditor": "UnrealEditor-UMT_BulletEditor.dll",
 		"UMT_BulletRuntime": "UnrealEditor-UMT_BulletRuntime.dll",
 		"UMT_Deform": "UnrealEditor-UMT_Deform.dll",

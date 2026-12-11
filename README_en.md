@@ -72,10 +72,10 @@ The following are **not** supported:
 
 ## Installation & Usage
 1. Set up an Unreal Engine 5.8 or 5.9 (Win64) project.
-2. Download the package that matches your engine version from [Releases](https://github.com/AMAP-N/ue5-mmd-toolkit/releases): `UMT_5-8_<version>.zip` for UE 5.8, `UMT_5-9_<version>.zip` for UE 5.9, and extract it.
+2. Download the package that matches your engine version from [Releases](https://github.com/AMAP-N/ue5-mmd-toolkit/releases): `ue5-mmd-toolkit_5-9_2-1-1.zip` (v2.1.1) for UE 5.9, `UMT_5-8_2-1-0.zip` (v2.1.0) for UE 5.8, and extract it.
 3. In the Plugins window, confirm the following are enabled: IK Rig / Control Rig / Compute Framework / Deformer Graph.
 4. (Optional) If you want to use VRM4U material types, install VRM4U separately into your project's `Plugins` folder.
-5. Place the `Plugins/ue5-mmd-toolkit` folder into your project's `Plugins` folder.
+5. Place the extracted `ue5-mmd-toolkit` folder into your project's `Plugins` folder.
 > [!TIP]
 > With the optional pieces included, the final layout should look like this:
 > ```text
