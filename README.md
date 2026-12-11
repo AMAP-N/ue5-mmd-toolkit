@@ -71,7 +71,7 @@ model: Sour暄 / [rendered demo](https://youtu.be/5gckcH_7DNo)
 
 ## インストール 〜 使用方法
 1. Unreal Engine 5.8 または 5.9(Win64)のプロジェクトを用意します。
-2. [Releases](https://github.com/AMAP-N/ue5-mmd-toolkit/releases) から、お使いのエンジンに合うパッケージ(UE 5.9: v2.1.1 の `ue5-mmd-toolkit_5-9_2-1-1.zip`、UE 5.8: v2.1.0 の `UMT_5-8_2-1-0.zip`)をダウンロードして展開します。
+2. [Releases](https://github.com/AMAP-N/ue5-mmd-toolkit/releases) から、お使いのエンジンに合うパッケージ(UE 5.8: `ue5-mmd-toolkit_5-8_<バージョン>.zip`、UE 5.9: `ue5-mmd-toolkit_5-9_<バージョン>.zip`)をダウンロードして展開します。
 3. 「プラグイン」ウィンドウで次が有効になっているか確認します：IK Rig / Control Rig / Compute Framework / Deformer Graph
 4. (任意)VRM4Uのマテリアルタイプを使う場合は、VRM4Uを別途、プロジェクトの `Plugins` フォルダに導入します。
 5. 展開した中にある `ue5-mmd-toolkit` フォルダをプロジェクトの `Plugins` フォルダに配置します。
