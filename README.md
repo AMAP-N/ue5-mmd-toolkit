@@ -4,114 +4,113 @@
 [![License](https://img.shields.io/github/license/AMAP-N/ue5-mmd-toolkit)](https://github.com/AMAP-N/ue5-mmd-toolkit/blob/main/LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-blue)](#)
 
-### Official Website: [amap.hatoghx.com](https://amap.hatoghx.com)
+### 公式サイト: [amap.hatoghx.com](https://amap.hatoghx.com)
 
-[English](README.md)｜[日本語](README_ja.md)
+[日本語](README.md)｜[English](README_en.md)
 
-## Overview
-ue5-mmd-toolkit is a plugin for working with MMD-format PMX/VMD assets in Unreal Engine 5.
+## 概要
+ue5-mmd-toolkit は、Unreal Engine 5でMMDフォーマットのPMX/VMDを扱うためのプラグインです。
 
-The PMX importer generates a Skeletal Mesh, Skeleton, Animation Blueprint, material instances, and more.
-This plugin also serves as an extension toolset for bringing PMX assets into more advanced Unreal Engine workflows.
-Unreal Engine is gaining attention as a real-time engine that's strong on both fronts — as a renderer for film/video work (with things like MCP support and MetaHuman Mocap) and as a graphics engine for games, including asset migration from DCC tools. This project aims to build out functionality that extends in both directions.
+PMXインポートではスケルタルメッシュ、スケルトン、アニメーションBP，マテリアルインスタンスなどの生成をします。
+このプラグインは、Unreal Engineでより高度なワークフローにPMXを活用するための拡張ツールでもあります。
+Unreal Engineは、MCP対応やMetaHuman Mocap，DCCツールからのアセット移行など、映像ではレンダラー、ゲームではグラフィックに強いリアルタイムエンジンとして注目されています。この両面に拡張可能な機能の確立を目指しています。
 
 ![ue5-mmd-toolkit](docs/images/thumbnail2.png)
 model: Sour暄 / [rendered demo](https://youtu.be/5gckcH_7DNo)
 
 > [!NOTE]
->- Because UE leans heavily toward being a renderer, export functionality is not a high implementation priority.
->- Detailed asset editing is better suited to a DCC tool, so this plugin is not intended to cover the entire pipeline by itself.
->- Material support is focused on semi-realistic to photo-realistic looks. (Toon/cel-shaded looks see little benefit from being rendered in UE, so they are not a focus.)
+>- UEはレンダラーの側面が強いため、エクスポート機能の実装優先度は低めです。
+>- アセットの高度な編集は、DCCツールの方が得意なため、このプラグインだけで全ての工程が完結することを想定していません。(UEで要求される工程への対応については概要の通りです。)
+>- セミリアル〜フォトリアルのマテリアル対応が中心です。(トゥーンやセルルックはUEでレンダリングするメリットが薄いため)
 
 
-## Requirements
-### System
-- Unreal Engine 5.8.x or 5.9.x, Launcher build
-- Windows 11, 64-bit
+## 動作要件
+### システム
+- ランチャー版 Unreal Engine 5.8.x または 5.9.x
+- Windows11 64-bit
 
-The following are **not** supported:
+以下は利用できません。
 
 - UE ≤ 5.7
-- Any engine other than a Launcher build — source-built engines from GitHub, studio-custom builds, etc.
+- GitHubからソースビルドしたエンジン、スタジオ独自ビルドなどランチャー版以外のエンジン
 
-### Plugins
-- Required (ships with the engine; must be enabled)
+### プラグイン
+- 必須(エンジン同梱・要有効化)
   - IK Rig
   - Control Rig
   - Compute Framework
   - Deformer Graph
-- Optional
-  - VRM4U (not bundled; install it separately; required only if you use the VRM4U material type)
+- 任意
+  - VRM4U(同梱しません。別途導入してください。VRM4Uマテリアルタイプを使う場合は必要)
 
 
-## Highlights
-*By "typical PMX/VMD import method" we mainly mean FBX conversion via a DCC tool.
+## 特徴
+※一般的なPMX/VMDインポート手法：主に、DCCツール経由のFBX変換を指す。
 
-| Feature | ue5-mmd-toolkit | How it differs from typical approaches |
+| 項⁠目 | ue5-mmd-toolkit | 一般的手法との違い・補足 |
 |---|---|---|
-| Vertex deformation | Preserved and auto-repaired via a GPU SDEF/QDEF blend through a Deformer Graph | UE has no native SDEF support, so FBX-conversion workflows usually lose SDEF data, breaking meshes that rely on SDEF vertices |
-| Bone constraints | Append (parent-linked) rotation/translation, axis limits, and IK chains are solved live — without baking — by a dedicated AnimGraph node, "PMX Bone Solver" | Most methods only reproduce the look at the moment of baking; constraints don't follow motion swapped in afterward |
-| Morphs | Vertex(V) / Bone(B) / Material(M) / Group(G) morphs are evaluated as morph curves by a dedicated AnimGraph node, "PMX Morph" (with cyclic-reference detection) | Group-morph weight distribution and bone-morph accumulation usually need to be implemented by hand |
-| Rig generation | Generates an IK Rig plus a Control Rig with finger and facial controls, in one step | Normally you only get a bare skeleton; building the IK Rig / Control Rig is manual work |
-| Physics | Rigid bodies and joints are interpreted through Bullet Physics and written directly into the Animation Blueprint's RigidBody node (rigid bodies can be clicked to select for in-editor debugging) | Jiggle physics for hair, skirts, etc. usually requires manually building a PhysicsAsset |
-| Camera | Imported into Sequencer as camera actors/tracks, with a selectable camera-cut import type | Few importers handle camera motion. Ported and substantially reworked from noname0310's MmdCameraImporter, with focus-drift and other issues fixed |
+| 頂⁠点⁠変⁠形 | Deformer GraphによるGPU SDEF/QDEFブレンドで保持・自動リペア | UE標準はSDEF非対応のため、FBX変換経由では通常SDEF情報が失われ、SDEF頂点のあるメッシュが破綻する |
+| ボ⁠ー⁠ン⁠制⁠約 | 付与(親子)回転・移動、軸制限、IKチェーンを専用AnimGraphノード「PMX Bone Solver」でベイクせず解決 | 多くの手法はアニメーションをベイクした時点の見た目のみを再現し、後から差し替えたモーションには制約が追従しない |
+| モ⁠ー⁠フ | 頂点V/ボーンB/材質M/グループGモーフをAnimGraphノード「PMX Morph」でモーフカーブとして評価(循環参照検出あり) | グループモーフの重み配分やボーンモーフの加算は個別実装が必要になりがち |
+| リ⁠グ⁠生⁠成 | IKリグ/指・表情付属コントロールリグをワンステップで生成 | 通常はスケルトンのみが得られ、IKリグ/コントロールリグの構築は手動 |
+| 物⁠理⁠演⁠算 | リジッドボディ/ジョイントをBullet Physicsで解釈し、アニメーションBPのRigidbodyノードへ直接書き込み(エディタ上で剛体をクリック選択してデバッグ可能) | 髪/スカートなどの揺れもの物理はPhysicsAssetなどの手動作成が必要になりがち |
+| カ⁠メ⁠ラ | シーケンサーへカメラアクター/トラックとして取り込み、カメラカットタイプを指定可能 | カメラモーションを扱うインポータは少ない。noname0310様のMmdCameraImporterを移植/改良し、焦点ズレ等の問題を修正済み |
 
+## 機能
+### 実装済み
+- PMXモデルインポート(SkeletalMesh生成、マテリアルタイプ、白テクスチャ代替)
+- PMXボーン制約の再現(付与回転・移動、軸制限、IKチェーン/リンク) — AnimGraphノード「PMX Bone Solver」
+- 物理(剛体・ジョイント)インポート(Bullet Physics変換、AnimBlueprintのRigidBodyノードへの書き込み、エディタ上のデバッグ表示)
+- PMXモーフの再現(頂点/ボーン/材質/グループモーフ) — AnimGraphノード「PMX Morph」
+- BDEF/SDEF/QDEFインポートと頂点変形計算
+- IKリグ生成(フルボディIK)
+- コントロールリグ生成(FKコントロール・表情モーフのフェイスコントロールパネルなど)
+- VMDモーションインポート(フレームレート選択可)
+- VMDカメラインポート(Sequencerへのカメラアクター/トラック追加、カメラカットタイプ指定)
+- ツールウィンドウとインポート設定の日本語・英語・簡体字中国語表示(エディタの言語に追従)
 
-## Features
-### Implemented
-- PMX model import (generate a SkeletalMesh / Material type: UE Standard, UE Toon, etc. / white-texture fallback)
-- Reproduces PMX bone constraints (append rotation/translation, axis limits, IK chains/links) — via the "PMX Bone Solver" AnimGraph node
-- Physics (rigid body/joint) import (converted through Bullet Physics, written into the AnimBlueprint's RigidBody node, with in-editor debug display)
-- Reproduces PMX morphs (vertex/bone/material/group) — via the "PMX Morph" AnimGraph node
-- BDEF/SDEF/QDEF import and vertex-deformation computation
-- IK Rig generation (full-body IK)
-- Control Rig generation (FK controls, facial-morph control panel, etc.)
-- VMD motion import (selectable frame rate)
-- VMD camera import (adds camera actors/tracks to Sequencer, selectable camera-cut type)
-- Tool windows and import dialogs in English, Japanese and Simplified Chinese (follows the editor language)
-
-## Installation & Usage
-1. Set up an Unreal Engine 5.8 or 5.9 (Win64) project.
-2. Download the package that matches your engine version from [Releases](https://github.com/AMAP-N/ue5-mmd-toolkit/releases): `UMT_5-8_<version>.zip` for UE 5.8, `UMT_5-9_<version>.zip` for UE 5.9, and extract it.
-3. In the Plugins window, confirm the following are enabled: IK Rig / Control Rig / Compute Framework / Deformer Graph.
-4. (Optional) If you want to use VRM4U material types, install VRM4U separately into your project's `Plugins` folder.
-5. Place the `Plugins/ue5-mmd-toolkit` folder into your project's `Plugins` folder.
+## インストール 〜 使用方法
+1. Unreal Engine 5.8 または 5.9(Win64)のプロジェクトを用意します。
+2. [Releases](https://github.com/AMAP-N/ue5-mmd-toolkit/releases) から、お使いのエンジンに合うパッケージ(UE 5.8: `UMT_5-8_<バージョン>.zip`、UE 5.9: `UMT_5-9_<バージョン>.zip`)をダウンロードして展開します。
+3. 「プラグイン」ウィンドウで次が有効になっているか確認します：IK Rig / Control Rig / Compute Framework / Deformer Graph
+4. (任意)VRM4Uのマテリアルタイプを使う場合は、VRM4Uを別途、プロジェクトの `Plugins` フォルダに導入します。
+5. `Plugins/ue5-mmd-toolkit` フォルダをプロジェクトの `Plugins` フォルダに配置します。
 > [!TIP]
-> With the optional pieces included, the final layout should look like this:
+> 最終的な配置が次の構成になることを想定しています。(任意配置込みの場合)
 > ```text
-> YourProject/                        (project root)
+> YourProject/                       (プロジェクトルート)
 > ├─ YourProject.uproject
 > └─ Plugins/
->   ├─ ue5-mmd-toolkit/             (this plugin)
->   │  └─ ue5-mmd-toolkit.uplugin  (keep this folder as-is under Plugins)
->   └─ VRM4U/                       (optional)
->      └─ VRM4U.uplugin             (keep this folder as-is under Plugins)
+>   ├─ ue5-mmd-toolkit/            (本プラグイン)
+>   │  └─ ue5-mmd-toolkit.uplugin  (Plugins下はそのまま保持)
+>   └─ VRM4U/                      (任意)
+>      └─ VRM4U.uplugin            (Plugins下はそのまま保持)
 >```
-6. Launch the project.
-7. Drag and drop PMX/VMD files into the Content Browser to import them.
-8. For additional imports, use the "ue5-mmd-toolkit" menu as needed.
-9. For camera VMD, click the VMD icon in Sequencer to import.
+6. プロジェクトを起動します。
+7. コンテンツブラウザにPMX/VMDをドロップインポートします。
+8. 必要に応じて、「ue5-mmd-toolkit」メニューから追加でインポートします。
+9. カメラVMDは、シーケンサーのVMDアイコンをクリックしてインポートします。
 
 
 > [!NOTE]
-> MetaHuman Mocap and the PMX 2.1 test features are no longer part of this plugin. They are provided by AMAP-Studio: https://amap.hatoghx.com/items/amap-studio
+> MetaHuman MocapとPMX 2.1テスト機能は、本プラグインから終了しました。AMAP-Studioで提供しています: https://amap.hatoghx.com/items/amap-studio
 
-## Disclaimer
-This plugin is not affiliated with Epic Games, Unreal Engine, MikuMikuDance, or any other related company or organization.
-The author accepts no responsibility for any damages resulting from use of this plugin, including but not limited to project/data corruption or rights issues related to imported models or motion data.
+## 免責事項
+本プラグインは、Epic Games, Unreal Engine, MikuMikuDanceその他関連する企業・団体とは一切関係ありません。
+本プラグインの利用により生じたいかなる損害(プロジェクト・データの破損、インポートしたモデルやモーションに関する権利上の問題を含むがこれに限りません)についても、作者は一切の責任を負いません。
 
-Verifying and complying with the copyright and usage terms of any PMX / VMD / video data you import is your own responsibility.
-This software is provided "AS IS," without warranty of any kind, express or implied.
+インポートするPMX / VMD / 動画データの著作権・利用規約の確認と遵守は、利用者ご自身の責任で行ってください。
+本ソフトウェアは現状有姿(AS IS)で提供され、明示・黙示を問わずいかなる保証も行いません。
 
 
-## License
+## ライセンス
 MIT License
 
-For third-party license information, see [THIRD_PARTY_NOTICES](LICENSES/THIRD_PARTY_NOTICES.md).
+その他のライセンスについては、[THIRD_PARTY_NOTICES](LICENSES/THIRD_PARTY_NOTICES.md)をご確認ください。
 
 
-## Support & Contact
-If you have questions or run into an issue, please open an Issue in this repository or contact the author directly.
+## サポート・問い合わせ
+質問や問題がある場合は、このリポジトリでIssueを立てるか、作者へ直接連絡してください。
 
 AMAP-N X [@Kapelz_](https://x.com/Kapelz_)
 AMAP-N Discord [Kapelz](https://discord.gg/uUxUgzHRxs)
